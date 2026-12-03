@@ -53,6 +53,103 @@ export function meta({ params }: { params: { slug?: string } }): MetaDescriptor[
     });
 }
 
+const getBlogCta = (blog: NonNullable<ReturnType<typeof getBlog>>) => {
+    if (blog.cta) {
+        return {
+            heading: blog.cta.heading,
+            description: blog.cta.description,
+            buttonText: blog.cta.buttonText ?? 'Chat on WhatsApp',
+            whatsappMessage:
+                blog.cta.whatsappMessage ??
+                `Hello! I am reading "${blog.shortTitle}" and would like to discuss a project.`,
+        };
+    }
+
+    const cat = blog.category.toLowerCase();
+    const title = blog.title.toLowerCase();
+
+    if (cat.includes('feasibility')) {
+        return {
+            heading: 'Planning an Industrial Feasibility Study?',
+            description:
+                "Consult Vishwakalpa's engineering team for site evaluation, CapEx estimation, and feasibility reports.",
+            buttonText: 'Chat on WhatsApp',
+            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss a feasibility study.`,
+        };
+    }
+    if (cat.includes('cost')) {
+        return {
+            heading: 'Estimating Your Factory Construction Cost?',
+            description:
+                'Get an engineering-grade CapEx breakdown and pre-construction BOQ review from Vishwakalpa.',
+            buttonText: 'Chat on WhatsApp',
+            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss factory cost planning.`,
+        };
+    }
+    if (cat.includes('site selection')) {
+        return {
+            heading: 'Evaluating Industrial Land?',
+            description:
+                "Book a pre-purchase site feasibility, soil, and DCR setback audit with Vishwakalpa's engineers.",
+            buttonText: 'Chat on WhatsApp',
+            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss site selection.`,
+        };
+    }
+    if (cat.includes('architecture') || title.includes('industrial architect')) {
+        return {
+            heading: 'Need an Industrial Architect?',
+            description:
+                "Speak with Vishwakalpa's industrial architecture team for factory design, statutory compliance, and BIM.",
+            buttonText: 'Chat on WhatsApp',
+            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss industrial architecture.`,
+        };
+    }
+    if (cat.includes('mep')) {
+        return {
+            heading: 'Planning Industrial MEP & Utilities?',
+            description:
+                "Consult Vishwakalpa's in-house MEP team for HT power, compressed air, HVAC, and fire systems.",
+            buttonText: 'Chat on WhatsApp',
+            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss MEP & utilities.`,
+        };
+    }
+    if (cat.includes('bim')) {
+        return {
+            heading: 'Need 3D BIM Coordination?',
+            description:
+                "Eliminate on-site clashes before construction with Vishwakalpa's multi-disciplinary BIM modeling.",
+            buttonText: 'Chat on WhatsApp',
+            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss 3D BIM coordination.`,
+        };
+    }
+    if (cat.includes('pmc') || cat.includes('project management')) {
+        return {
+            heading: 'Need Industrial PMC Supervision?',
+            description:
+                "Ensure on-time, on-budget factory delivery with Vishwakalpa's Project Management Consultancy.",
+            buttonText: 'Chat on WhatsApp',
+            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss industrial PMC.`,
+        };
+    }
+    if (cat.includes('warehouse')) {
+        return {
+            heading: 'Planning an Industrial Warehouse?',
+            description:
+                "Speak with Vishwakalpa's engineers for high-bay racking layouts, dock design, and FM2 flooring.",
+            buttonText: 'Chat on WhatsApp',
+            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss warehouse planning.`,
+        };
+    }
+
+    return {
+        heading: 'Need Expert Plant Planning?',
+        description:
+            "Speak with Vishwakalpa's industrial engineering team for layout design, master planning, and PMC.",
+        buttonText: 'Chat on WhatsApp',
+        whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss a project.`,
+    };
+};
+
 const BlogDetail = () => {
     const { slug } = useParams<{ slug: string }>();
     const blog = slug ? getBlog(slug) : undefined;
@@ -194,21 +291,23 @@ const BlogDetail = () => {
                     </div>
 
                     {/* Quick Consultation Widget */}
-                    <div className="bd-quick-cta">
-                        <h3>Need Expert Plant Planning?</h3>
-                        <p>
-                            Speak with Vishwakalpa's industrial engineering team for layout design, master planning,
-                            and PMC.
-                        </p>
-                        <a
-                            href={getWhatsAppUrl(`Hello! I am reading "${blog.shortTitle}" and would like to discuss a project.`)}
-                            className="btn btn-primary btn-block"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Chat on WhatsApp
-                        </a>
-                    </div>
+                    {(() => {
+                        const cta = getBlogCta(blog);
+                        return (
+                            <div className="bd-quick-cta">
+                                <h3>{cta.heading}</h3>
+                                <p>{cta.description}</p>
+                                <a
+                                    href={getWhatsAppUrl(cta.whatsappMessage)}
+                                    className="btn btn-primary btn-block"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {cta.buttonText}
+                                </a>
+                            </div>
+                        );
+                    })()}
                 </aside>
 
                 {/* Article Content Stream */}
