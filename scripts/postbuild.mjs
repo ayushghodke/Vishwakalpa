@@ -110,11 +110,16 @@ async function generateSitemap() {
     const problems = [];
 
     for (const file of files.sort()) {
-        const path = routePathFor(file);
+        const rel = relative(OUT_DIR, file).split(sep).join('/');
+        if (rel.includes('__spa-fallback') || rel === '404.html') continue;
 
-        // Skip the SPA fallback React Router emits, and the 404 copy.
-        if (path.includes('__spa-fallback') || path === '/404.html' || path === '/404') continue;
-        if (SITEMAP_EXCLUDE.has(path)) continue;
+        // Static site-verification files (e.g. Google Search Console) are plain
+        // token files, not routed pages, so they must not enter the sitemap or
+        // require a canonical tag.
+        if (/^google[a-f0-9]+\.html$/i.test(rel)) continue;
+
+        const path = routePathFor(file);
+        if (path === '/404' || SITEMAP_EXCLUDE.has(path)) continue;
 
         const html = await readFile(file, 'utf8');
         const canonical = extractCanonical(html);

@@ -248,6 +248,10 @@ for (const file of files.sort()) {
     // about the 404 page would be reported twice.
     if (rel === '404.html') continue;
 
+    // Static site-verification files (e.g. Google Search Console) are plain
+    // token files, not routed pages, and must not fail SEO page checks.
+    if (/^google[a-f0-9]+\.html$/i.test(rel)) continue;
+
     const page = routePathFor(file);
     pages.push(page);
     const html = await readFile(file, 'utf8');
