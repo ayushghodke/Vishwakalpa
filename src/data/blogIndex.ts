@@ -1159,6 +1159,142 @@ export const blogIndex: BlogSummary[] = [
             "r-pet-recycling-campus-krishnagiri",
             "precision-machining-facility-solapur"
         ]
+    },
+    {
+        "id": "industrial-architect-belgaum",
+        "slug": "industrial-architect-belgaum",
+        "title": "Industrial Architect in Belgaum | Foundry and Industrial Facility Design",
+        "shortTitle": "Industrial Architect in Belgaum (Belagavi)",
+        "seoTitle": "Industrial Architect in Belgaum | Foundry Facility Design",
+        "seoDescription": "Industrial architect in Belgaum (Belagavi) for foundries, casting, and CNC machining plants across Hubli and Dharwad KIADB. Design, MEP, and PMC.",
+        "publishedDate": "2026-12-07",
+        "modifiedDate": "2026-12-07",
+        "readTime": "6 min read",
+        "category": "Industrial Architecture & Planning",
+        "image": "/images/blogs/industrial-architect-belgaum.webp",
+        "imageAlt": "Industrial architect and foundry facility planner in Belgaum Belagavi by Vishwakalpa",
+        "primaryKeyword": "industrial architect Belgaum",
+        "secondaryKeywords": [
+            "foundry design Belagavi",
+            "industrial building Karnataka",
+            "factory consultant Hubli Belgaum",
+            "industrial designer near me Belgaum",
+            "KIADB foundry layout Belagavi"
+        ],
+        "summaryLead": "Belgaum (Belagavi) is one of South India's core ferrous and non-ferrous casting hubs—anchoring North Karnataka's foundry, hydraulic components, automotive castings, and precision machining belt across Udyambag, Machhe, Kakati, and KIADB estates linking through Hubli and Dharwad.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "machine-layout-design",
+            "structural-mep-design",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "foundry-campus-ahmedabad",
+            "precision-machining-facility-solapur"
+        ]
+    },
+    {
+        "id": "industrial-architect-vadodara",
+        "slug": "industrial-architect-vadodara",
+        "title": "Industrial Architect in Vadodara | Industrial Facility and Factory Planning",
+        "shortTitle": "Industrial Architect in Vadodara (Baroda)",
+        "seoTitle": "Industrial Architect in Vadodara | Factory Design Gujarat",
+        "seoDescription": "Industrial architect in Vadodara (Baroda) for chemical, engineering & auto factories across Halol, Savli & Makarpura GIDC. Master planning, MEP & PMC.",
+        "publishedDate": "2026-12-08",
+        "modifiedDate": "2026-12-08",
+        "readTime": "6 min read",
+        "category": "Industrial Architecture & Planning",
+        "image": "/images/blogs/industrial-architect-vadodara.webp",
+        "imageAlt": "Industrial architect and process factory layout design in Vadodara Gujarat by Vishwakalpa",
+        "primaryKeyword": "industrial architect Vadodara",
+        "secondaryKeywords": [
+            "factory design Vadodara Baroda",
+            "industrial consultant Gujarat",
+            "factory design consultant Baroda",
+            "industrial building designer Vadodara",
+            "Halol Savli GIDC factory design"
+        ],
+        "summaryLead": "Vadodara (Baroda) anchors Central Gujarat's diversified manufacturing economy—spanning specialty chemicals, process engineering, heavy electrical equipment, transformers, and automotive component plants concentrated across Makarpura, Nandesari, Ranoli, Waghodia, Halol, and Savli GIDC estates.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "structural-mep-design",
+            "bim-3d-modeling",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "r-pet-recycling-campus-krishnagiri",
+            "foundry-campus-ahmedabad"
+        ]
+    },
+    {
+        "id": "industrial-architect-bangalore",
+        "slug": "industrial-architect-bangalore",
+        "title": "Industrial Architect in Bangalore | Manufacturing and Industrial Facility Design",
+        "shortTitle": "Industrial Architect in Bangalore (Bengaluru)",
+        "seoTitle": "Industrial Architect in Bangalore | Factory Design Guide",
+        "seoDescription": "Industrial architect in Bangalore (Bengaluru) for aerospace, CNC machining, and EV factories across Peenya, Bommasandra, and KIADB parks. BIM and PMC.",
+        "publishedDate": "2026-12-09",
+        "modifiedDate": "2026-12-09",
+        "readTime": "8 min read",
+        "category": "Industrial Architecture & Planning",
+        "image": "/images/blogs/industrial-architect-bangalore.webp",
+        "imageAlt": "Industrial architect and precision aerospace factory BIM model in Bangalore Bengaluru by Vishwakalpa",
+        "primaryKeyword": "industrial architect Bangalore",
+        "secondaryKeywords": [
+            "factory design Bangalore Karnataka",
+            "industrial building designer Bengaluru",
+            "manufacturing facility planner Bangalore",
+            "industrial design consultant Bengaluru",
+            "KIADB industrial architect Bangalore"
+        ],
+        "summaryLead": "Bangalore (Bengaluru) is India's capital for high-value precision engineering, aerospace & defence manufacturing, EV drivetrains, electronics hardware, and medical devices—anchored by Peenya Industrial Area, Bommasandra, Jigani, Bidadi, Dobbaspet, Narasapura, and the Devanahalli KIADB Aerospace & Hardware Parks.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "machine-layout-design",
+            "bim-3d-modeling",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "precision-machining-facility-solapur",
+            "vaccine-manufacturing-campus-addis-ababa"
+        ]
+    },
+    {
+        "id": "industrial-architect-pimpri-chinchwad",
+        "slug": "industrial-architect-pimpri-chinchwad",
+        "title": "Industrial Architect in Pimpri Chinchwad | Auto and Precision Engineering Facility Design",
+        "shortTitle": "Industrial Architect in Pimpri Chinchwad (PCMC)",
+        "seoTitle": "Industrial Architect in Pimpri Chinchwad | PCMC Factory",
+        "seoDescription": "Industrial architect in Pimpri Chinchwad (PCMC) for auto ancillary & CNC plants across Bhosari MIDC, Talawade & Moshi. Brownfield expansion, MEP & PMC.",
+        "publishedDate": "2026-12-10",
+        "modifiedDate": "2026-12-10",
+        "readTime": "7 min read",
+        "category": "Industrial Architecture & Planning",
+        "image": "/images/blogs/industrial-architect-pimpri-chinchwad.webp",
+        "imageAlt": "Industrial architect and auto ancillary CNC factory design in Pimpri Chinchwad PCMC by Vishwakalpa",
+        "primaryKeyword": "industrial architect Pimpri Chinchwad",
+        "secondaryKeywords": [
+            "factory design consultant PCMC",
+            "auto ancillary factory design Pune",
+            "precision machining unit design Pimpri",
+            "industrial architect near me Pimpri",
+            "Bhosari MIDC factory architect"
+        ],
+        "summaryLead": "Pimpri-Chinchwad (PCMC)—spanning Bhosari MIDC, Pimpri Industrial Area, Chinchwad, Talawade, and Moshi—is one of India's densest automotive, Tier-1 auto-ancillary, precision CNC machining, and industrial tooling belts, seamlessly connected up NH-60 to the Chakan and Talegaon corridors.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "machine-layout-design",
+            "structural-mep-design",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "precision-machining-facility-solapur",
+            "foundry-campus-ahmedabad"
+        ]
     }
 ];
 
