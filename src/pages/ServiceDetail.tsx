@@ -5,8 +5,9 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FormPopup from '../components/FormPopup';
 import NotFound from './NotFound';
-import { getService } from '../data/services';
-import { getProject, clientLabel } from '../data/projects';
+import { getService, servicesByOrder } from '../data/services';
+import { projectsByOrder, clientLabel } from '../data/projects';
+import { blogIndex } from '../data/blogIndex';
 import { WEB3FORMS_ACCESS_KEY } from '../constants/config';
 import { company, getWhatsAppUrl } from '../data/company';
 import { useWeb3Form } from '../hooks/useWeb3Form';
@@ -45,7 +46,14 @@ const ServiceDetail = () => {
         return <NotFound />;
     }
 
-    const relatedProject = service.relatedProject ? getProject(service.relatedProject) : undefined;
+    const primaryProjectSlug = service.relatedProject;
+    const relatedProjects = projectsByOrder
+        .filter((p) => p.slug === primaryProjectSlug || p.relatedServices.includes(service.slug))
+        .sort((a, b) => (a.slug === primaryProjectSlug ? -1 : b.slug === primaryProjectSlug ? 1 : 0));
+    const relatedGuides = blogIndex
+        .filter((b) => b.relatedServices.includes(service.slug))
+        .slice(0, 6);
+    const otherServices = servicesByOrder.filter((s) => s.slug !== service.slug);
 
     return (
         <div className="service-detail-page">
@@ -105,26 +113,58 @@ const ServiceDetail = () => {
                         </div>
                     </div>
 
-                    {relatedProject && (
+                    {relatedProjects.length > 0 && (
                         <div className="sd-related">
                             <h2 className="sd-section-title">Where We Have Done This</h2>
-                            <Link
-                                to={`/projects/${relatedProject.slug}`}
-                                className="sd-related-card"
-                            >
-                                <div>
-                                    <p className="sd-related-label">Case study</p>
-                                    <h3>{relatedProject.title}</h3>
-                                    <p className="sd-related-meta">
-                                        {clientLabel(relatedProject)} · {relatedProject.city},{' '}
-                                        {relatedProject.region}
-                                        {relatedProject.durationMonths
-                                            ? ` · ${relatedProject.durationMonths} months`
-                                            : ` · ${relatedProject.status}`}
-                                    </p>
-                                </div>
-                                <ArrowRight size={22} aria-hidden="true" />
-                            </Link>
+                            <div className="sd-related-stack">
+                                {relatedProjects.map((project) => (
+                                    <Link
+                                        key={project.slug}
+                                        to={`/projects/${project.slug}`}
+                                        className="sd-related-card"
+                                    >
+                                        <div>
+                                            <p className="sd-related-label">Case study</p>
+                                            <h3>{project.title}</h3>
+                                            <p className="sd-related-meta">
+                                                {clientLabel(project)} · {project.city},{' '}
+                                                {project.region}
+                                                {project.durationMonths
+                                                    ? ` · ${project.durationMonths} months`
+                                                    : ` · ${project.status}`}
+                                            </p>
+                                        </div>
+                                        <ArrowRight size={22} aria-hidden="true" />
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {relatedGuides.length > 0 && (
+                        <div className="sd-related sd-guides">
+                            <div className="sd-section-head-row">
+                                <h2 className="sd-section-title">Related Technical Guides</h2>
+                                <Link to="/blogs" className="sd-view-all-link">
+                                    All Technical Guides <ArrowRight size={16} aria-hidden="true" />
+                                </Link>
+                            </div>
+                            <div className="sd-guides-grid">
+                                {relatedGuides.map((guide) => (
+                                    <Link
+                                        key={guide.slug}
+                                        to={`/blogs/${guide.slug}`}
+                                        className="sd-guide-card"
+                                    >
+                                        <div>
+                                            <p className="sd-related-label">{guide.category}</p>
+                                            <h3>{guide.shortTitle}</h3>
+                                            <p className="sd-related-meta">{guide.readTime}</p>
+                                        </div>
+                                        <ArrowRight size={20} aria-hidden="true" />
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
                     )}
 
@@ -137,6 +177,27 @@ const ServiceDetail = () => {
                             </details>
                         ))}
                     </div>
+
+                    {otherServices.length > 0 && (
+                        <div className="sd-related sd-disciplines">
+                            <h2 className="sd-section-title">Explore Other Engineering Disciplines</h2>
+                            <div className="sd-disciplines-grid">
+                                {otherServices.map((other) => (
+                                    <Link
+                                        key={other.slug}
+                                        to={`/services/${other.slug}`}
+                                        className="sd-discipline-card"
+                                    >
+                                        <div>
+                                            <h3>{other.shortTitle}</h3>
+                                            <p className="sd-related-meta">{other.heading}</p>
+                                        </div>
+                                        <ArrowRight size={18} aria-hidden="true" />
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             </section>
 

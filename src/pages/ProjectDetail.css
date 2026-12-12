@@ -367,3 +367,17 @@
         flex-direction: column;
     }
 }
+
+.pd-guide-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pd-guide-cat {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+}

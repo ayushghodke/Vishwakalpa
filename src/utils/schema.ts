@@ -16,6 +16,7 @@ import type { Service } from '../data/services';
 import type { TeamMember } from '../data/team';
 import type { Project } from '../data/projects';
 import type { BlogPost } from '../data/blogs';
+import type { BlogSummary } from '../data/blogIndex';
 import { clientLabel } from '../data/projects';
 
 
@@ -189,6 +190,11 @@ export function projectSchema(project: Project) {
         '@id': `${SITE_URL}/projects/${project.slug}#article`,
         headline: project.title,
         description: project.seoDescription,
+        ...(project.image ? { image: `${SITE_URL}${project.image}` } : {}),
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}/projects/${project.slug}`,
+        },
         author: { '@id': ORG_ID },
         publisher: { '@id': ORG_ID },
         about: {
@@ -242,7 +248,7 @@ export function blogPostingSchema(blog: BlogPost) {
     };
 }
 
-export function blogListSchema(blogPosts: BlogPost[]) {
+export function blogListSchema(blogPosts: Pick<BlogSummary, 'slug' | 'title'>[]) {
     return {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',

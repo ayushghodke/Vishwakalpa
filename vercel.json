@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blog",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug*",
+      "destination": "/blogs/:slug*",
+      "permanent": true
+    },
+    {
       "source": "/industrial-architects-pune",
       "destination": "/blogs/industrial-architects-pune",
       "permanent": true

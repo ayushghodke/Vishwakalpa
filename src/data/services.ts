@@ -92,7 +92,7 @@ export const services: Service[] = [
         slug: 'industrial-master-planning',
         title: 'Industrial Master Planning',
         shortTitle: 'Master Planning',
-        seoTitle: 'Vishwakalpa | Industrial Master Planning Consultant',
+        seoTitle: 'Industrial Master Planning Consultant | Vishwakalpa',
         seoDescription:
             'Industrial campus master planning: plot layout, material flow, utility corridors and phased expansion. Projects delivered up to 500 acres.',
         heading:
@@ -157,7 +157,7 @@ export const services: Service[] = [
         slug: 'architecture-design',
         title: 'Architecture & Design',
         shortTitle: 'Architecture',
-        seoTitle: 'Vishwakalpa | Industrial Architecture & Design Consultant',
+        seoTitle: 'Industrial Architecture & Factory Design | Vishwakalpa',
         seoDescription:
             'Industrial architecture for factories and manufacturing campuses: building envelope, admin blocks, worker amenities, facade and statutory compliance.',
         heading:
@@ -223,7 +223,7 @@ export const services: Service[] = [
         slug: 'machine-layout-design',
         title: 'Machine Layout Design',
         shortTitle: 'Machine Layout',
-        seoTitle: 'Vishwakalpa | Machine Layout Design Consultant',
+        seoTitle: 'Machine Layout Design Consultant | Vishwakalpa',
         seoDescription:
             'Machine layout design for manufacturing plants: machine placement, material flow, clearances, floor loading and provision for future reconfiguration.',
         heading:
@@ -289,7 +289,7 @@ export const services: Service[] = [
         slug: 'structural-mep-design',
         title: 'Structural & MEP Design',
         shortTitle: 'Structural & MEP',
-        seoTitle: 'Vishwakalpa | Industrial Structural & MEP Design',
+        seoTitle: 'Industrial Structural & MEP Design | Vishwakalpa',
         seoDescription:
             'Industrial structural design and coordinated MEP: PEB frames, crane gantries, machine foundations and utility systems. Licensed engineers.',
         heading:
@@ -355,7 +355,7 @@ export const services: Service[] = [
         slug: 'bim-3d-modeling',
         title: 'BIM, 3D Modelling & Visualization',
         shortTitle: 'BIM & Visualization',
-        seoTitle: 'Vishwakalpa | BIM & 3D Visualization for Industry',
+        seoTitle: 'Industrial BIM & 3D Visualization | Vishwakalpa',
         seoDescription:
             'BIM-integrated design with clash detection across structure, services and process equipment. LOD 200-500 deliverables, renders and walkthroughs.',
         heading:
@@ -425,7 +425,7 @@ export const services: Service[] = [
         slug: 'industrial-pmc',
         title: 'Industrial Project Management',
         shortTitle: 'Project Management',
-        seoTitle: 'Vishwakalpa | Industrial PMC & Project Management',
+        seoTitle: 'Industrial PMC & Project Management | Vishwakalpa',
         seoDescription:
             'Project management for industrial construction: contractor coordination, site supervision, quality and cost control. Periodic or full-time PMC.',
         heading:

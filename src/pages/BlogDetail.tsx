@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useParams, Link } from 'react-router';
 import type { MetaDescriptor } from 'react-router';
 import {
@@ -22,7 +23,8 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FormPopup from '../components/FormPopup';
 import NotFound from './NotFound';
-import { getBlog, getRelatedBlogs } from '../data/blogs';
+import { getBlog } from '../data/blogs';
+import { getRelatedBlogSummaries } from '../data/blogIndex';
 import { getService } from '../data/services';
 import { getProject } from '../data/projects';
 import { getWhatsAppUrl } from '../data/company';
@@ -53,100 +55,237 @@ export function meta({ params }: { params: { slug?: string } }): MetaDescriptor[
     });
 }
 
-const getBlogCta = (blog: NonNullable<ReturnType<typeof getBlog>>) => {
-    if (blog.cta) {
-        return {
-            heading: blog.cta.heading,
-            description: blog.cta.description,
-            buttonText: blog.cta.buttonText ?? 'Chat on WhatsApp',
-            whatsappMessage:
-                blog.cta.whatsappMessage ??
-                `Hello! I am reading "${blog.shortTitle}" and would like to discuss a project.`,
-        };
-    }
+const INLINE_LINK_RE = /\[([^\]]+)\]\((\/[a-z0-9/#-]+)\)/g;
 
+/** Converts safe internal markdown links `[label](/path)` into React Router links. */
+function renderInlineLinks(text: string): ReactNode {
+    if (!text.includes('](')) {
+        return text;
+    }
+    const parts: ReactNode[] = [];
+    let lastIndex = 0;
+    let key = 0;
+    for (const match of text.matchAll(INLINE_LINK_RE)) {
+        const start = match.index ?? 0;
+        if (start > lastIndex) {
+            parts.push(text.slice(lastIndex, start));
+        }
+        parts.push(
+            <Link key={`inl-${key++}`} to={match[2]} className="bd-inline-link">
+                {match[1]}
+            </Link>
+        );
+        lastIndex = start + match[0].length;
+    }
+    if (lastIndex === 0) {
+        return text;
+    }
+    if (lastIndex < text.length) {
+        parts.push(text.slice(lastIndex));
+    }
+    return parts;
+}
+
+interface BlogCtaConfig {
+    heading: string;
+    description: string;
+    buttonText: string;
+    whatsappMessage: string;
+    contactHeading: string;
+    contactDescription: string;
+    messagePlaceholder: string;
+}
+
+const getBlogCta = (blog: NonNullable<ReturnType<typeof getBlog>>): BlogCtaConfig => {
     const cat = blog.category.toLowerCase();
     const title = blog.title.toLowerCase();
 
-    if (cat.includes('feasibility')) {
+    const defaultBottom = (() => {
+        if (cat.includes('feasibility')) {
+            return {
+                contactHeading: 'Planning a Greenfield Factory or Industrial Feasibility Study?',
+                contactDescription:
+                    "Consult Vishwakalpa's industrial engineering team for site due diligence, process space sizing, utility load estimates, and actionable CapEx clarity.",
+                messagePlaceholder: 'Tell us about your proposed product, target capacity, land status, and location.',
+            };
+        }
+        if (cat.includes('cost')) {
+            return {
+                contactHeading: 'Need an Engineering-Backed Factory Construction Cost Estimate?',
+                contactDescription:
+                    "Get pre-construction civil, PEB, and MEP cost clarity from Vishwakalpa's industrial architects, structural engineers, and PMC specialists.",
+                messagePlaceholder: 'Tell us about your target built-up area, crane/height needs, and plant location.',
+            };
+        }
+        if (cat.includes('site selection')) {
+            return {
+                contactHeading: 'Evaluating Industrial Land for a New Manufacturing Plant?',
+                contactDescription:
+                    "Book a pre-purchase technical land audit covering geotechnical soil review, MIDC/DCR setbacks, HT feeder feasibility, and master plan fit.",
+                messagePlaceholder: 'Tell us about your prospective plot location, acreage, industry, and power demand.',
+            };
+        }
+        if (cat.includes('architecture') || title.includes('industrial architect')) {
+            return {
+                contactHeading: 'Planning an Industrial Facility or Need an Industrial Architect?',
+                contactDescription:
+                    "Work with Vishwakalpa's industrial architecture and engineering specialists for process-led factory planning, structural spans, MEP coordination, and PMC.",
+                messagePlaceholder: 'Tell us about your manufacturing process, plot dimensions, and target timeline.',
+            };
+        }
+        if (cat.includes('bim')) {
+            return {
+                contactHeading: 'Need 3D BIM Coordination for an Industrial Plant Project?',
+                contactDescription:
+                    "Eliminate structural, overhead crane, and heavy MEP clashes before site fabrication with Vishwakalpa's federated BIM coordination.",
+                messagePlaceholder: 'Tell us about your project stage, structural/MEP scope, and schedule.',
+            };
+        }
+        if (cat.includes('pmc') || cat.includes('project management')) {
+            return {
+                contactHeading: 'Need Industrial Project Management (PMC) & Site Governance?',
+                contactDescription:
+                    "Protect quality, cost, and commissioning milestones with Vishwakalpa's resident PMC engineers, ITP audits, and vendor billing verification.",
+                messagePlaceholder: 'Tell us about your construction stage, plant footprint, and execution location.',
+            };
+        }
+        if (cat.includes('warehouse')) {
+            return {
+                contactHeading: 'Planning an Industrial Warehouse or High-Bay Logistics Hub?',
+                contactDescription:
+                    "Consult Vishwakalpa's industrial engineers for dock-to-dock flow, 32m+ trailer aprons, FM2 laser-screed floors, and NBC fire compliance.",
+                messagePlaceholder: 'Tell us about your pallet storage target, clear height, dock count, and location.',
+            };
+        }
+        if (cat.includes('pharma')) {
+            return {
+                contactHeading: 'Planning a GMP Pharmaceutical or Cleanroom Manufacturing Facility?',
+                contactDescription:
+                    "Consult our industrial architecture and clean-utility teams for zoning, PAL/MAL pressure cascades, and compliant HVAC integration.",
+                messagePlaceholder: 'Tell us about your dosage form, cleanroom classification, and facility footprint.',
+            };
+        }
+        if (title.includes('foundry')) {
+            return {
+                contactHeading: 'Planning a Modern Foundry Campus or Melting Bay Expansion?',
+                contactDescription:
+                    "Partner with Vishwakalpa's heavy-industrial design specialists for induction furnace platforms, EOT crane bays, sand plant flow, and NBC life safety.",
+                messagePlaceholder: 'Tell us about your casting tonnage, crane capacity, and plot size.',
+            };
+        }
+        if (title.includes('machining') || title.includes('cnc')) {
+            return {
+                contactHeading: 'Planning a Precision Machining Facility or Machine Shop?',
+                contactDescription:
+                    "Connect with Vishwakalpa's industrial facility design specialists. We evaluate your product routing, machinery schedule, and spatial footprint to engineer a world-class manufacturing facility.",
+                messagePlaceholder: 'Tell us about your machine count, product, and plot size.',
+            };
+        }
         return {
-            heading: 'Planning an Industrial Feasibility Study?',
-            description:
-                "Consult Vishwakalpa's engineering team for site evaluation, CapEx estimation, and feasibility reports.",
-            buttonText: 'Chat on WhatsApp',
-            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss a feasibility study.`,
+            contactHeading: 'Planning a Manufacturing Facility or Plant Expansion?',
+            contactDescription:
+                "Connect with Vishwakalpa's industrial engineering specialists. We evaluate your production routing, structural spans, and utility loads to engineer a world-class manufacturing facility.",
+            messagePlaceholder: 'Tell us about your manufacturing sector, built-up area, and location.',
         };
-    }
-    if (cat.includes('cost')) {
+    })();
+
+    const sidebar = (() => {
+        if (blog.cta) {
+            return {
+                heading: blog.cta.heading,
+                description: blog.cta.description,
+                buttonText: blog.cta.buttonText ?? 'Chat on WhatsApp',
+                whatsappMessage:
+                    blog.cta.whatsappMessage ??
+                    `Hello! I am reading "${blog.shortTitle}" and would like to discuss a project.`,
+            };
+        }
+        if (cat.includes('feasibility')) {
+            return {
+                heading: 'Planning an Industrial Feasibility Study?',
+                description:
+                    "Consult Vishwakalpa's engineering team for site evaluation, CapEx estimation, and feasibility reports.",
+                buttonText: 'Chat on WhatsApp',
+                whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss a feasibility study.`,
+            };
+        }
+        if (cat.includes('cost')) {
+            return {
+                heading: 'Estimating Your Factory Construction Cost?',
+                description:
+                    'Get an engineering-grade CapEx breakdown and pre-construction BOQ review from Vishwakalpa.',
+                buttonText: 'Chat on WhatsApp',
+                whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss factory cost planning.`,
+            };
+        }
+        if (cat.includes('site selection')) {
+            return {
+                heading: 'Evaluating Industrial Land?',
+                description:
+                    "Book a pre-purchase site feasibility, soil, and DCR setback audit with Vishwakalpa's engineers.",
+                buttonText: 'Chat on WhatsApp',
+                whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss site selection.`,
+            };
+        }
+        if (cat.includes('architecture') || title.includes('industrial architect')) {
+            return {
+                heading: 'Need an Industrial Architect?',
+                description:
+                    "Speak with Vishwakalpa's industrial architecture team for factory design, statutory compliance, and BIM.",
+                buttonText: 'Chat on WhatsApp',
+                whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss industrial architecture.`,
+            };
+        }
+        if (cat.includes('mep')) {
+            return {
+                heading: 'Planning Industrial MEP & Utilities?',
+                description:
+                    "Consult Vishwakalpa's in-house MEP team for HT power, compressed air, HVAC, and fire systems.",
+                buttonText: 'Chat on WhatsApp',
+                whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss MEP & utilities.`,
+            };
+        }
+        if (cat.includes('bim')) {
+            return {
+                heading: 'Need 3D BIM Coordination?',
+                description:
+                    "Eliminate on-site clashes before construction with Vishwakalpa's multi-disciplinary BIM modeling.",
+                buttonText: 'Chat on WhatsApp',
+                whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss 3D BIM coordination.`,
+            };
+        }
+        if (cat.includes('pmc') || cat.includes('project management')) {
+            return {
+                heading: 'Need Industrial PMC Supervision?',
+                description:
+                    "Ensure on-time, on-budget factory delivery with Vishwakalpa's Project Management Consultancy.",
+                buttonText: 'Chat on WhatsApp',
+                whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss industrial PMC.`,
+            };
+        }
+        if (cat.includes('warehouse')) {
+            return {
+                heading: 'Planning an Industrial Warehouse?',
+                description:
+                    "Speak with Vishwakalpa's engineers for high-bay racking layouts, dock design, and FM2 flooring.",
+                buttonText: 'Chat on WhatsApp',
+                whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss warehouse planning.`,
+            };
+        }
         return {
-            heading: 'Estimating Your Factory Construction Cost?',
+            heading: 'Need Expert Plant Planning?',
             description:
-                'Get an engineering-grade CapEx breakdown and pre-construction BOQ review from Vishwakalpa.',
+                "Speak with Vishwakalpa's industrial engineering team for layout design, master planning, and PMC.",
             buttonText: 'Chat on WhatsApp',
-            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss factory cost planning.`,
+            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss a project.`,
         };
-    }
-    if (cat.includes('site selection')) {
-        return {
-            heading: 'Evaluating Industrial Land?',
-            description:
-                "Book a pre-purchase site feasibility, soil, and DCR setback audit with Vishwakalpa's engineers.",
-            buttonText: 'Chat on WhatsApp',
-            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss site selection.`,
-        };
-    }
-    if (cat.includes('architecture') || title.includes('industrial architect')) {
-        return {
-            heading: 'Need an Industrial Architect?',
-            description:
-                "Speak with Vishwakalpa's industrial architecture team for factory design, statutory compliance, and BIM.",
-            buttonText: 'Chat on WhatsApp',
-            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss industrial architecture.`,
-        };
-    }
-    if (cat.includes('mep')) {
-        return {
-            heading: 'Planning Industrial MEP & Utilities?',
-            description:
-                "Consult Vishwakalpa's in-house MEP team for HT power, compressed air, HVAC, and fire systems.",
-            buttonText: 'Chat on WhatsApp',
-            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss MEP & utilities.`,
-        };
-    }
-    if (cat.includes('bim')) {
-        return {
-            heading: 'Need 3D BIM Coordination?',
-            description:
-                "Eliminate on-site clashes before construction with Vishwakalpa's multi-disciplinary BIM modeling.",
-            buttonText: 'Chat on WhatsApp',
-            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss 3D BIM coordination.`,
-        };
-    }
-    if (cat.includes('pmc') || cat.includes('project management')) {
-        return {
-            heading: 'Need Industrial PMC Supervision?',
-            description:
-                "Ensure on-time, on-budget factory delivery with Vishwakalpa's Project Management Consultancy.",
-            buttonText: 'Chat on WhatsApp',
-            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss industrial PMC.`,
-        };
-    }
-    if (cat.includes('warehouse')) {
-        return {
-            heading: 'Planning an Industrial Warehouse?',
-            description:
-                "Speak with Vishwakalpa's engineers for high-bay racking layouts, dock design, and FM2 flooring.",
-            buttonText: 'Chat on WhatsApp',
-            whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss warehouse planning.`,
-        };
-    }
+    })();
 
     return {
-        heading: 'Need Expert Plant Planning?',
-        description:
-            "Speak with Vishwakalpa's industrial engineering team for layout design, master planning, and PMC.",
-        buttonText: 'Chat on WhatsApp',
-        whatsappMessage: `Hello! I am reading "${blog.shortTitle}" and would like to discuss a project.`,
+        ...sidebar,
+        contactHeading: blog.cta?.contactHeading ?? defaultBottom.contactHeading,
+        contactDescription: blog.cta?.contactDescription ?? defaultBottom.contactDescription,
+        messagePlaceholder: blog.cta?.messagePlaceholder ?? defaultBottom.messagePlaceholder,
     };
 };
 
@@ -156,20 +295,9 @@ const BlogDetail = () => {
     const { onSubmit, isSubmitting, submitResult, resetResult } = useWeb3Form();
     const [activeSection, setActiveSection] = useState<string>('');
 
-    if (!blog) {
-        return <NotFound />;
-    }
-
-    const relatedBlogs = getRelatedBlogs(blog.slug);
-    const relatedServices = blog.relatedServices
-        .map((s) => getService(s))
-        .filter((s): s is NonNullable<typeof s> => Boolean(s));
-    const relatedProjects = blog.relatedProjects
-        .map((p) => getProject(p))
-        .filter((p): p is NonNullable<typeof p> => Boolean(p));
-
     // ScrollSpy for Table of Contents
     useEffect(() => {
+        if (!blog) return;
         const handleScroll = () => {
             const sections = blog.tableOfContents.map((item) => document.getElementById(item.id));
             const scrollPos = window.scrollY + 180;
@@ -187,6 +315,19 @@ const BlogDetail = () => {
         handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, [blog]);
+
+    if (!blog) {
+        return <NotFound />;
+    }
+
+    const blogCta = getBlogCta(blog);
+    const relatedBlogs = getRelatedBlogSummaries(blog.slug, 4);
+    const relatedServices = blog.relatedServices
+        .map((s) => getService(s))
+        .filter((s): s is NonNullable<typeof s> => Boolean(s));
+    const relatedProjects = blog.relatedProjects
+        .map((p) => getProject(p))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
     return (
         <div className="blog-detail-page">
@@ -291,23 +432,19 @@ const BlogDetail = () => {
                     </div>
 
                     {/* Quick Consultation Widget */}
-                    {(() => {
-                        const cta = getBlogCta(blog);
-                        return (
-                            <div className="bd-quick-cta">
-                                <h3>{cta.heading}</h3>
-                                <p>{cta.description}</p>
-                                <a
-                                    href={getWhatsAppUrl(cta.whatsappMessage)}
-                                    className="btn btn-primary btn-block"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    {cta.buttonText}
-                                </a>
-                            </div>
-                        );
-                    })()}
+                    {/* Dynamic Contextual Quick Inquiry Box */}
+                    <div className="bd-quick-cta">
+                        <h3>{blogCta.heading}</h3>
+                        <p>{blogCta.description}</p>
+                        <a
+                            href={getWhatsAppUrl(blogCta.whatsappMessage)}
+                            className="btn btn-primary btn-block"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {blogCta.buttonText}
+                        </a>
+                    </div>
                 </aside>
 
                 {/* Article Content Stream */}
@@ -332,7 +469,7 @@ const BlogDetail = () => {
                     <div className="bd-intro-prose">
                         {blog.summary.map((paragraph, i) => (
                             <p key={i} className="bd-lead-p">
-                                {paragraph}
+                                {renderInlineLinks(paragraph)}
                             </p>
                         ))}
                     </div>
@@ -349,7 +486,7 @@ const BlogDetail = () => {
                             </header>
 
                             {section.paragraphs.map((p, pIdx) => (
-                                <p key={pIdx}>{p}</p>
+                                <p key={pIdx}>{renderInlineLinks(p)}</p>
                             ))}
 
                             {/* Section Bullet List */}
@@ -358,7 +495,7 @@ const BlogDetail = () => {
                                     {section.listItems.map((li, liIdx) => (
                                         <li key={liIdx}>
                                             <span className="bd-bullet-dot"></span>
-                                            <span>{li}</span>
+                                            <span>{renderInlineLinks(li)}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -376,7 +513,7 @@ const BlogDetail = () => {
                                     </div>
                                     <div className="bd-callout-content">
                                         <h4>{section.callout.title}</h4>
-                                        <p>{section.callout.text}</p>
+                                        <p>{renderInlineLinks(section.callout.text)}</p>
                                     </div>
                                 </div>
                             )}
@@ -432,7 +569,9 @@ const BlogDetail = () => {
                         <section id="conceptual-facility-zones" className="bd-section bd-facility-zones">
                             <div className="bd-section-header">
                                 <Building2 size={24} className="text-accent" aria-hidden="true" />
-                                <h2 className="bd-sec-heading">A Typical Precision Machining Facility Organization</h2>
+                                <h2 className="bd-sec-heading">
+                                    {blog.facilityFlowHeading ?? 'Facility Layout & Operational Zone Flow'}
+                                </h2>
                             </div>
                             <p>
                                 A well-orchestrated manufacturing plant integrates receiving, production, metrology,
@@ -455,7 +594,9 @@ const BlogDetail = () => {
                         <section id="architect-checklist" className="bd-section bd-checklists-section">
                             <div className="bd-section-header">
                                 <ListChecks size={24} className="text-accent" aria-hidden="true" />
-                                <h2 className="bd-sec-heading">Information Required Before Designing a Machining Facility</h2>
+                                <h2 className="bd-sec-heading">
+                                    {blog.checklistHeading ?? 'Project Inputs & Engineering Data Checklist'}
+                                </h2>
                             </div>
                             <p>
                                 To eliminate assumptions and avoid costly redesigns, the engineering and architectural
@@ -503,7 +644,7 @@ const BlogDetail = () => {
                         <section className="bd-section bd-bottom-line-card">
                             <h2>{blog.bottomLine.headline}</h2>
                             {blog.bottomLine.paragraphs.map((p, bIdx) => (
-                                <p key={bIdx}>{p}</p>
+                                <p key={bIdx}>{renderInlineLinks(p)}</p>
                             ))}
 
                             {blog.bottomLine.flowSequence && (
@@ -577,6 +718,10 @@ const BlogDetail = () => {
                             <h3>{blog.author.name}</h3>
                             <p className="bd-author-role">{blog.author.role}</p>
                             <p className="bd-author-bio">{blog.author.bio}</p>
+                            <Link to="/team" className="bd-author-link">
+                                Meet Our Principal Leadership &amp; Engineering Team{' '}
+                                <ArrowRight size={14} aria-hidden="true" />
+                            </Link>
                         </div>
                     </div>
 
@@ -646,16 +791,10 @@ const BlogDetail = () => {
                 <div className="container">
                     <div className="bd-contact-grid">
                         <div className="bd-contact-text">
-                            <h2>
-                                Planning a Precision Machining Facility or Machine Shop?
-                            </h2>
-                            <p>
-                                Connect with Vishwakalpa's industrial facility design specialists. We evaluate your
-                                product routing, machinery schedule, and spatial footprint to engineer a world-class
-                                manufacturing facility.
-                            </p>
+                            <h2>{blogCta.contactHeading}</h2>
+                            <p>{blogCta.contactDescription}</p>
                             <a
-                                href={getWhatsAppUrl(`Hello! I would like to discuss industrial facility planning for a machining unit.`)}
+                                href={getWhatsAppUrl(blogCta.whatsappMessage)}
                                 className="btn btn-secondary"
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -677,7 +816,7 @@ const BlogDetail = () => {
                                 <input type="tel" name="phone" placeholder="Phone Number" required className="bd-input" />
                                 <textarea
                                     name="message"
-                                    placeholder="Tell us about your machine count, product, and plot size."
+                                    placeholder={blogCta.messagePlaceholder}
                                     rows={4}
                                     required
                                     className="bd-input"

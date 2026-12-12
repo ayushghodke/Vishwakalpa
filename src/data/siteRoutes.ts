@@ -18,7 +18,7 @@
 
 import { serviceSlugs } from './services';
 import { projectSlugs } from './projects';
-import { blogSlugs } from './blogs';
+import { blogSlugs } from './blogIndex';
 
 export interface SiteRoute {
     path: string;

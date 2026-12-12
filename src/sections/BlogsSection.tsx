@@ -1,10 +1,10 @@
 import { Link } from 'react-router';
 import { ArrowRight, Clock, BookOpen, Tag } from 'lucide-react';
-import { getAllBlogs } from '../data/blogs';
+import { getFeaturedBlogSummaries } from '../data/blogIndex';
 import './BlogsSection.css';
 
 const BlogsSection = () => {
-    const blogs = getAllBlogs();
+    const blogs = getFeaturedBlogSummaries();
 
     return (
         <section id="insights" className="section-lg blogs-section">
@@ -55,7 +55,7 @@ const BlogsSection = () => {
                                     <Link to={`/blogs/${blog.slug}`}>{blog.title}</Link>
                                 </h3>
 
-                                <p className="blog-card-summary">{blog.summary[0]}</p>
+                                <p className="blog-card-summary">{blog.summaryLead}</p>
 
                                 <div className="blog-card-footer">
                                     <Link to={`/blogs/${blog.slug}`} className="blog-card-btn">

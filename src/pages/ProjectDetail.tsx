@@ -6,6 +6,7 @@ import Footer from '../components/Footer';
 import NotFound from './NotFound';
 import { getProject, clientLabel } from '../data/projects';
 import { getService } from '../data/services';
+import { blogIndex } from '../data/blogIndex';
 import { getWhatsAppUrl } from '../data/company';
 import { buildMeta } from '../utils/seo';
 import { projectSchema, breadcrumbSchema } from '../utils/schema';
@@ -53,6 +54,15 @@ const ProjectDetail = () => {
     const relatedServices = project.relatedServices
         .map((s) => getService(s))
         .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+    const blogBySlug = new Map(blogIndex.map((b) => [b.slug, b]));
+    const relatedGuides = (project.relatedGuides ?? [])
+        .map((guideSlug) => blogBySlug.get(guideSlug))
+        .filter((b): b is NonNullable<typeof b> => Boolean(b));
+    const guidesToShow =
+        relatedGuides.length > 0
+            ? relatedGuides
+            : blogIndex.filter((b) => b.relatedProjects.includes(project.slug)).slice(0, 4);
 
     return (
         <div className="project-detail-page">
@@ -182,6 +192,27 @@ const ProjectDetail = () => {
                                         className="pd-related-card"
                                     >
                                         <span>{service.title}</span>
+                                        <ArrowRight size={18} aria-hidden="true" />
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {guidesToShow.length > 0 && (
+                        <div className="pd-related">
+                            <h2 className="pd-related-title">Related Technical Guides</h2>
+                            <div className="pd-related-grid">
+                                {guidesToShow.map((guide) => (
+                                    <Link
+                                        key={guide.slug}
+                                        to={`/blogs/${guide.slug}`}
+                                        className="pd-related-card"
+                                    >
+                                        <div className="pd-guide-info">
+                                            <span className="pd-guide-cat">{guide.category}</span>
+                                            <span>{guide.shortTitle}</span>
+                                        </div>
                                         <ArrowRight size={18} aria-hidden="true" />
                                     </Link>
                                 ))}

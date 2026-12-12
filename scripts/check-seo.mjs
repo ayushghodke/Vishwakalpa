@@ -230,6 +230,109 @@ async function checkSitemap(pages) {
     }
 }
 
+// ---------- data integrity & cross-links ----------
+// Ensures blog, project, and service cross-references never rot silently into
+// filtered-out cards, and keeps lightweight blogIndex.ts synchronized with blogs.ts.
+async function checkDataIntegrity() {
+    const [{ blogs }, { blogIndex }, { servicesByOrder }, { projectsByOrder }] = await Promise.all([
+        import('../src/data/blogs.ts'),
+        import('../src/data/blogIndex.ts'),
+        import('../src/data/services.ts'),
+        import('../src/data/projects.ts'),
+    ]);
+
+    const serviceSlugs = new Set(servicesByOrder.map((s) => s.slug));
+    const projectSlugs = new Set(projectsByOrder.map((p) => p.slug));
+    const blogSlugs = new Set(blogs.map((b) => b.slug));
+
+    for (const service of servicesByOrder) {
+        if (service.relatedProject && !projectSlugs.has(service.relatedProject)) {
+            fail(`/services/${service.slug}`, `broken relatedProject slug "${service.relatedProject}"`);
+        }
+    }
+
+    for (const project of projectsByOrder) {
+        for (const svc of project.relatedServices) {
+            if (!serviceSlugs.has(svc)) {
+                fail(`/projects/${project.slug}`, `broken relatedService slug "${svc}"`);
+            }
+        }
+        for (const guide of project.relatedGuides ?? []) {
+            if (!blogSlugs.has(guide)) {
+                fail(`/projects/${project.slug}`, `broken relatedGuide slug "${guide}"`);
+            }
+        }
+    }
+
+    const indexBySlug = new Map(blogIndex.map((entry) => [entry.slug, entry]));
+    if (blogIndex.length !== blogs.length) {
+        fail('data/blogIndex.ts', `length mismatch (${blogIndex.length} vs ${blogs.length} in blogs.ts)`);
+    }
+
+    const inlineLinkRe = /\[[^\]]+\]\((\/[a-z0-9/#-]+)\)/g;
+    for (const blog of blogs) {
+        const route = `/blogs/${blog.slug}`;
+
+        for (const svc of blog.relatedServices) {
+            if (!serviceSlugs.has(svc)) {
+                fail(route, `broken relatedService slug "${svc}"`);
+            }
+        }
+        for (const prj of blog.relatedProjects) {
+            if (!projectSlugs.has(prj)) {
+                fail(route, `broken relatedProject slug "${prj}"`);
+            }
+        }
+        if (blog.facilityFlow && !blog.facilityFlowHeading) {
+            fail(route, 'has facilityFlow without facilityFlowHeading');
+        }
+        if (blog.checklists?.length && !blog.checklistHeading) {
+            fail(route, 'has checklists without checklistHeading');
+        }
+
+        const prose = [
+            ...blog.summary,
+            ...blog.sections.flatMap((s) => [
+                ...s.paragraphs,
+                ...(s.listItems ?? []),
+                s.callout?.text ?? '',
+            ]),
+            ...blog.bottomLine.paragraphs,
+        ].join('\n');
+
+        for (const match of prose.matchAll(inlineLinkRe)) {
+            const target = match[1].split('#')[0];
+            const valid =
+                target === '/' ||
+                target === '/team' ||
+                target === '/blogs' ||
+                (target.startsWith('/services/') && serviceSlugs.has(target.slice(10))) ||
+                (target.startsWith('/projects/') && projectSlugs.has(target.slice(10))) ||
+                (target.startsWith('/blogs/') && blogSlugs.has(target.slice(7)));
+            if (!valid) {
+                fail(route, `broken inline markdown link "${match[1]}"`);
+            }
+        }
+
+        const idxEntry = indexBySlug.get(blog.slug);
+        if (!idxEntry) {
+            fail('data/blogIndex.ts', `missing summary entry for "${blog.slug}"`);
+        } else if (
+            idxEntry.title !== blog.title ||
+            idxEntry.shortTitle !== blog.shortTitle ||
+            idxEntry.seoTitle !== blog.seoTitle ||
+            idxEntry.seoDescription !== blog.seoDescription ||
+            idxEntry.modifiedDate !== blog.modifiedDate ||
+            idxEntry.image !== blog.image ||
+            idxEntry.primaryKeyword !== blog.primaryKeyword ||
+            idxEntry.relatedServices.join(',') !== blog.relatedServices.join(',') ||
+            idxEntry.relatedProjects.join(',') !== blog.relatedProjects.join(',')
+        ) {
+            fail('data/blogIndex.ts', `out of sync with blogs.ts for "${blog.slug}"`);
+        }
+    }
+}
+
 // ---------- run ----------
 console.log('\nSEO checks');
 
@@ -261,6 +364,7 @@ for (const file of files.sort()) {
 }
 
 await checkSitemap(pages);
+await checkDataIntegrity();
 
 console.log(`  checked ${pages.length} prerendered pages`);
 

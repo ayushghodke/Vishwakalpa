@@ -7,7 +7,7 @@ import {
     telUrl,
 } from '../data/company';
 import { servicesByOrder } from '../data/services';
-import { blogs } from '../data/blogs';
+import { getFooterBlogSummaries, blogIndex } from '../data/blogIndex';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
@@ -64,9 +64,9 @@ const Footer = () => {
                         <h4><Link to="/blogs" style={{ color: 'inherit' }}>Insights</Link></h4>
                         <ul className="footer-links">
                             <li>
-                                <Link to="/blogs" style={{ fontWeight: 600 }}>All Technical Guides</Link>
+                                <Link to="/blogs" style={{ fontWeight: 600 }}>All Technical Guides ({blogIndex.length})</Link>
                             </li>
-                            {blogs.map((blog) => (
+                            {getFooterBlogSummaries().map((blog) => (
                                 <li key={blog.slug}>
                                     <Link to={`/blogs/${blog.slug}`}>{blog.shortTitle}</Link>
                                 </li>

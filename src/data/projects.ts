@@ -55,6 +55,8 @@ export interface Project {
     image: string | null;
     /** Slugs from services.ts this project demonstrates */
     relatedServices: string[];
+    /** Slugs from blogs.ts closely tied to this case study */
+    relatedGuides?: string[];
     order: number;
 }
 
@@ -63,9 +65,9 @@ export const projects: Project[] = [
         slug: 'foundry-campus-ahmedabad',
         title: 'Grinding Media Foundry Campus',
         shortTitle: 'Foundry Campus',
-        seoTitle: 'Vishwakalpa | Foundry Campus Case Study, Ahmedabad',
+        seoTitle: 'Foundry Campus Case Study, Ahmedabad | Vishwakalpa',
         seoDescription:
-            'Inside a 4,00,000 sq ft grinding media foundry: three melting and three holding furnaces, 30 MT EOT cranes at 15m clear height, and 11 kV HT supply.',
+            'Inside a 4,00,000 sq ft grinding media foundry in Ahmedabad: 3 melting + 3 holding furnaces, 30 MT EOT cranes at 15m clear height, and 11 kV HT power.',
         clientName: null,
         clientDescriptor: 'a leading grinding media manufacturer',
         city: 'Ahmedabad',
@@ -122,6 +124,12 @@ export const projects: Project[] = [
         ],
         image: '/images/projects/foundry-campus-ahmedabad.webp',
         relatedServices: ['structural-mep-design', 'industrial-pmc', 'bim-3d-modeling'],
+        relatedGuides: [
+            'how-to-plan-an-efficient-foundry-layout',
+            'industrial-architect-kolhapur',
+            'factory-construction-cost-in-india',
+            'what-is-bim-coordination-industrial-projects',
+        ],
         order: 1,
     },
 
@@ -129,9 +137,9 @@ export const projects: Project[] = [
         slug: 'precision-machining-facility-solapur',
         title: 'Automotive Precision Machining Facility',
         shortTitle: 'Machining Facility',
-        seoTitle: 'Vishwakalpa | Precision Machining Case Study, Solapur',
+        seoTitle: 'Precision Machining Case Study, Solapur | Vishwakalpa',
         seoDescription:
-            'Inside a 10-acre automotive machining campus: floor engineered to 5 MT UDL plus 8 MT puncture load, and column-free 30m PEB bays.',
+            '10-acre automotive machining campus in Solapur: 10 CNC lines, 5 MT UDL plus 8 MT puncture floor loading, and 30m column-free PEB bays. Engineering study.',
         clientName: null,
         clientDescriptor: 'an automotive camshaft manufacturer',
         city: 'Solapur',
@@ -189,6 +197,12 @@ export const projects: Project[] = [
             'industrial-master-planning',
             'machine-layout-design',
             'architecture-design',
+        ],
+        relatedGuides: [
+            'how-to-design-a-precision-machining-unit',
+            'how-to-plan-cnc-machining-plant-layout',
+            'how-much-space-required-cnc-machining-plant',
+            'how-to-plan-material-flow-manufacturing-facility',
         ],
         order: 2,
     },
@@ -261,6 +275,12 @@ export const projects: Project[] = [
             'industrial-pmc',
             'architecture-design',
         ],
+        relatedGuides: [
+            'how-to-design-a-plastic-recycling-plant',
+            'how-to-plan-utilities-new-manufacturing-plant',
+            'factory-master-planning-decisions',
+            'industrial-project-management-deliverables-handover',
+        ],
         order: 3,
     },
 
@@ -332,6 +352,12 @@ export const projects: Project[] = [
             'industrial-master-planning',
             'structural-mep-design',
             'bim-3d-modeling',
+        ],
+        relatedGuides: [
+            'pharmaceutical-facility-planning-gmp',
+            'what-is-bim-coordination-industrial-projects',
+            'industrial-building-design-guide',
+            'how-to-plan-utilities-new-manufacturing-plant',
         ],
         order: 4,
     },

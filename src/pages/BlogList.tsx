@@ -4,7 +4,7 @@ import type { MetaDescriptor } from 'react-router';
 import { ArrowRight, BookOpen, Clock, Calendar, Search, Tag } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { getAllBlogs } from '../data/blogs';
+import { getAllBlogSummaries } from '../data/blogIndex';
 import { getWhatsAppUrl } from '../data/company';
 import { buildMeta } from '../utils/seo';
 import { blogListSchema, breadcrumbSchema } from '../utils/schema';
@@ -20,7 +20,7 @@ export function meta(): MetaDescriptor[] {
 }
 
 const BlogList = () => {
-    const allBlogs = getAllBlogs();
+    const allBlogs = getAllBlogSummaries();
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
@@ -31,7 +31,7 @@ const BlogList = () => {
         const matchesSearch =
             !searchQuery ||
             blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            blog.summary.some((p) => p.toLowerCase().includes(searchQuery.toLowerCase())) ||
+            blog.summaryLead.toLowerCase().includes(searchQuery.toLowerCase()) ||
             blog.primaryKeyword.toLowerCase().includes(searchQuery.toLowerCase()) ||
             blog.secondaryKeywords.some((kw) => kw.toLowerCase().includes(searchQuery.toLowerCase()));
         return matchesCat && matchesSearch;
@@ -134,7 +134,7 @@ const BlogList = () => {
                                         <Link to={`/blogs/${featuredBlog.slug}`}>{featuredBlog.title}</Link>
                                     </h2>
 
-                                    <p className="bl-excerpt">{featuredBlog.summary[0]}</p>
+                                    <p className="bl-excerpt">{featuredBlog.summaryLead}</p>
 
                                     <div className="bl-keywords-preview">
                                         <Tag size={14} aria-hidden="true" />
@@ -208,7 +208,7 @@ const BlogList = () => {
                                             <Link to={`/blogs/${blog.slug}`}>{blog.title}</Link>
                                         </h3>
 
-                                        <p className="bl-card-excerpt">{blog.summary[0]}</p>
+                                        <p className="bl-card-excerpt">{blog.summaryLead}</p>
 
                                         <div className="bl-card-footer">
                                             <div className="bl-keyword-pill">
@@ -228,7 +228,7 @@ const BlogList = () => {
 
                     {/* Bottom CTA Block */}
                     <div className="bl-cta-card mt-12 text-center">
-                        <h2>Planning a Precision Machining Facility or Factory Expansion?</h2>
+                        <h2>Planning a New Factory, Plant Expansion, or Industrial Campus?</h2>
                         <p>
                             Get in touch with Vishwakalpa's industrial planning team. We translate your manufacturing
                             process into an optimized masterplan, precision layout, and turnkey project delivery.
