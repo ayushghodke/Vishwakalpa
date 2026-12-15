@@ -853,24 +853,24 @@ export const blogIndex: BlogSummary[] = [
         "slug": "how-to-choose-land-for-manufacturing-plant",
         "title": "How to Choose the Right Land for a Manufacturing Plant: 10 Factors to Check Before Buying Industrial Land",
         "shortTitle": "Industrial Land Selection: 10 Factors to Check",
-        "seoTitle": "How to Choose Industrial Land for Factory | 10 Checks",
-        "seoDescription": "10 technical checks before buying industrial land in India: MIDC DCR 50% coverage, 6m–15m fire setbacks, geotechnical SBC, HT power headroom, and flood risk.",
+        "seoTitle": "Industrial Land Due Diligence in India: 10 Critical Checks",
+        "seoDescription": "10 technical and legal checks before buying industrial land in India: 7/12 title, NA-44, MIDC/GIDC/KIADB terms, DCR setbacks, soil SBC, and HT power.",
         "publishedDate": "2026-11-27",
-        "modifiedDate": "2026-12-12",
+        "modifiedDate": "2026-12-14",
         "readTime": "16 min read",
         "category": "Site Selection",
         "image": "/images/blogs/how-to-choose-land-for-manufacturing-plant.webp",
         "imageAlt": "Industrial land selection and factory site feasibility evaluation by Vishwakalpa",
         "primaryKeyword": "Industrial land feasibility study",
         "secondaryKeywords": [
+            "industrial land due diligence India",
+            "MIDC land due diligence checklist",
+            "industrial land title verification Maharashtra",
             "land suitability for factory",
             "industrial land selection",
             "factory site selection",
             "manufacturing plant location analysis",
-            "land feasibility report",
-            "industrial plot selection criteria",
-            "MIDC land selection guidelines",
-            "factory site evaluation"
+            "land feasibility report"
         ],
         "summaryLead": "Acquiring land for a new manufacturing facility is an irrevocable capital commitment. Deploying crores into an industrial plot based merely on roadside appeal, attractive per-acre pricing, or enthusiastic broker representations is one of the most hazardous gambles an industrial promoter can take.",
         "relatedServices": [
@@ -928,13 +928,15 @@ export const blogIndex: BlogSummary[] = [
         "seoTitle": "What an Industrial Feasibility Study Report Covers | Guide",
         "seoDescription": "What an industrial feasibility study report includes: project brief, site analysis, master plan, area statement, production flow, utilities, CapEx, and risks.",
         "publishedDate": "2026-12-01",
-        "modifiedDate": "2026-12-12",
+        "modifiedDate": "2026-12-15",
         "readTime": "15 min read",
         "category": "Feasibility & Planning",
         "image": "/images/blogs/what-does-an-industrial-feasibility-study-report-include.webp",
         "imageAlt": "Industrial feasibility study report deliverables and factory master plan review by Vishwakalpa",
         "primaryKeyword": "Industrial feasibility report",
         "secondaryKeywords": [
+            "factory feasibility report India",
+            "pre-project report manufacturing plant",
             "feasibility study report for factory",
             "factory project report",
             "industrial project consultancy",
@@ -1294,6 +1296,40 @@ export const blogIndex: BlogSummary[] = [
         "relatedProjects": [
             "precision-machining-facility-solapur",
             "foundry-campus-ahmedabad"
+        ]
+    },
+    {
+        "id": "how-to-calculate-total-cost-setting-up-factory-india",
+        "slug": "how-to-calculate-total-cost-setting-up-factory-india",
+        "title": "How to Calculate the Total Cost of Setting Up a New Factory in India",
+        "shortTitle": "Total Cost of Setting Up a New Factory in India",
+        "seoTitle": "Total Cost of Setting Up a New Factory in India | CapEx",
+        "seoDescription": "Calculate the full cost of setting up a factory in India: land acquisition, civil & PEB construction, plant machinery, utility deposits, and working capital.",
+        "publishedDate": "2026-12-13",
+        "modifiedDate": "2026-12-13",
+        "readTime": "14 min read",
+        "category": "Cost Planning",
+        "image": "/images/blogs/how-to-calculate-total-cost-setting-up-factory-india.webp",
+        "imageAlt": "Pre-construction capital budgeting and total factory setup cost planning in India by Vishwakalpa",
+        "primaryKeyword": "cost of setting up factory India",
+        "secondaryKeywords": [
+            "factory construction cost India",
+            "industrial building cost per sqft",
+            "factory setup budget India",
+            "manufacturing plant cost estimate",
+            "total factory setup CapEx India"
+        ],
+        "summaryLead": "When manufacturing promoters budget for a new factory in India, the single most common financial shock comes from confusing building construction cost with total project setup cost. While contractors frequently quote ₹1,800–₹2,400 per sq ft for a bare shed shell, taking a greenfield factory from bare land to commercial production involves five distinct capital buckets.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "structural-mep-design",
+            "bim-3d-modeling",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "foundry-campus-ahmedabad",
+            "precision-machining-facility-solapur"
         ]
     }
 ];
