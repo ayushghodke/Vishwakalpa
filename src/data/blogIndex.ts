@@ -1331,6 +1331,172 @@ export const blogIndex: BlogSummary[] = [
             "foundry-campus-ahmedabad",
             "precision-machining-facility-solapur"
         ]
+    },
+    {
+        "id": "how-to-set-up-textile-factory-surat",
+        "slug": "how-to-set-up-textile-factory-surat",
+        "title": "How to Set Up a Textile Factory in Surat: Land, Layout and Approval Guide",
+        "shortTitle": "Set Up a Textile Factory in Surat",
+        "seoTitle": "Set Up a Textile Factory in Surat | GIDC Layout & Approval",
+        "seoDescription": "Guide to setting up a textile factory in Surat: process flow, loom & dyeing layout, land sizing, GIDC vs private plots, ETP, fire NOC, and humidification.",
+        "publishedDate": "2026-12-16",
+        "modifiedDate": "2026-12-16",
+        "readTime": "11 min read",
+        "category": "Facility Planning",
+        "image": "/images/blogs/how-to-set-up-textile-factory-surat.webp",
+        "imageAlt": "Modern textile weaving and processing factory layout in Surat Gujarat by Vishwakalpa",
+        "primaryKeyword": "how to set up textile factory Surat",
+        "secondaryKeywords": [
+            "textile unit design Surat",
+            "factory planning Surat Gujarat",
+            "textile manufacturing unit layout",
+            "textile factory approval Surat GIDC"
+        ],
+        "summaryLead": "Surat accounts for the largest share of India's man-made fibre and synthetic textile production, anchored by industrial parks in Sachin GIDC, Pandesara, Hazira, Palsana, Kim, and Kadodara. Yet as textile promoters shift from multi-storey gala sheds to integrated high-speed air-jet weaving, sizing, embroidery, and technical textile campuses, facility planning errors routinely erode profitability before the first beam is woven.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "machine-layout-design",
+            "structural-mep-design",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "r-pet-recycling-campus-krishnagiri",
+            "foundry-campus-ahmedabad"
+        ]
+    },
+    {
+        "id": "how-to-set-up-food-processing-unit-nashik",
+        "slug": "how-to-set-up-food-processing-unit-nashik",
+        "title": "How to Set Up a Food Processing Unit in Nashik: Planning, Layout and Utility Guide",
+        "shortTitle": "Set Up a Food Processing Unit in Nashik",
+        "seoTitle": "Set Up a Food Processing Unit in Nashik | MIDC Layout Guide",
+        "seoDescription": "How to set up a food processing unit in Nashik: FSSAI hygiene zoning, raw-to-dispatch layout, cold chain, ammonia-free refrigeration, ETP, and Sinnar/Ambad MIDC.",
+        "publishedDate": "2026-12-17",
+        "modifiedDate": "2026-12-17",
+        "readTime": "11 min read",
+        "category": "Food & Beverage Processing",
+        "image": "/images/blogs/how-to-set-up-food-processing-unit-nashik.webp",
+        "imageAlt": "Hygienic food processing plant layout and cold-chain facility design in Nashik by Vishwakalpa",
+        "primaryKeyword": "food processing unit design Nashik",
+        "secondaryKeywords": [
+            "food factory layout Nashik",
+            "food processing facility planning Maharashtra",
+            "agro processing unit Nashik MIDC",
+            "food factory consultant Nashik"
+        ],
+        "summaryLead": "Nashik's mild microclimate, rich horticulture hinterland, and proximity to Mumbai and JNPT port have made it Maharashtra's leading destination for food and agro-processing—spanning grape and wine processing, fruit pulping, IQF frozen vegetables, dairy/beverage bottling, spice grinding, and packaged snacks across Sinnar MIDC, Ambad MIDC, Satpur, Dindori, and Niphad.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "machine-layout-design",
+            "structural-mep-design",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "vaccine-manufacturing-campus-addis-ababa",
+            "r-pet-recycling-campus-krishnagiri"
+        ]
+    },
+    {
+        "id": "how-to-set-up-warehouse-bhiwandi-mumbai",
+        "slug": "how-to-set-up-warehouse-bhiwandi-mumbai",
+        "title": "How to Set Up a Warehouse in Bhiwandi or Mumbai: Facility Planning and Layout Guide",
+        "shortTitle": "Set Up a Warehouse in Bhiwandi or Mumbai",
+        "seoTitle": "Set Up a Warehouse in Bhiwandi & Mumbai | Logistics Guide",
+        "seoDescription": "Guide to setting up a Grade-A warehouse in Bhiwandi or Mumbai: site access, FM2 floors, racking spans, dock levelers, ESFR fire, EV bays, and Panvel vs JNPT.",
+        "publishedDate": "2026-12-18",
+        "modifiedDate": "2026-12-18",
+        "readTime": "12 min read",
+        "category": "Warehouse & Logistics",
+        "image": "/images/blogs/how-to-set-up-warehouse-bhiwandi-mumbai.webp",
+        "imageAlt": "Grade-A logistics warehouse setup with dock levelers and high-bay racking in Bhiwandi Mumbai by Vishwakalpa",
+        "primaryKeyword": "warehouse setup Bhiwandi Mumbai",
+        "secondaryKeywords": [
+            "logistics warehouse design Bhiwandi",
+            "warehouse facility planning Mumbai",
+            "industrial warehouse layout Maharashtra",
+            "e-commerce warehouse design India"
+        ],
+        "summaryLead": "Bhiwandi—along the NH-160 Mumbai–Nashik corridor—remains India's premier 3PL and e-commerce distribution cluster, serving Mumbai, Thane, and western India alongside the port-linked Panvel, Taloja, and JNPT (Uran) corridors. However, setting up a warehouse in Bhiwandi or Mumbai today looks completely different from constructing low-height tin godowns a decade ago.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "structural-mep-design",
+            "bim-3d-modeling",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "r-pet-recycling-campus-krishnagiri",
+            "precision-machining-facility-solapur"
+        ]
+    },
+    {
+        "id": "how-to-set-up-foundry-kolhapur-belgaum",
+        "slug": "how-to-set-up-foundry-kolhapur-belgaum",
+        "title": "How to Set Up a Foundry in Kolhapur or Belgaum: Planning Guide for Manufacturers",
+        "shortTitle": "Set Up a Foundry in Kolhapur or Belgaum",
+        "seoTitle": "Set Up a Foundry in Kolhapur or Belgaum | Plant Guide",
+        "seoDescription": "Plan a foundry in Kolhapur or Belgaum: melting, moulding, fettling & sand plant layout, heat/dust control, 10T–50T/day land sizing, and MIDC vs KIADB norms.",
+        "publishedDate": "2026-12-19",
+        "modifiedDate": "2026-12-19",
+        "readTime": "12 min read",
+        "category": "Facility Planning",
+        "image": "/images/blogs/how-to-set-up-foundry-kolhapur-belgaum.webp",
+        "imageAlt": "Modern foundry plant melting bay, sand handling, and EOT crane structure in Kolhapur and Belgaum by Vishwakalpa",
+        "primaryKeyword": "foundry setup Kolhapur Belgaum",
+        "secondaryKeywords": [
+            "foundry plant layout design India",
+            "foundry facility planning Karnataka Maharashtra",
+            "casting plant design India",
+            "foundry MEP consultant Kolhapur"
+        ],
+        "summaryLead": "The Kolhapur–Belgaum (Belagavi) industrial belt forms one of India's most concentrated automotive, hydraulic, and engineering casting clusters—spanning Shiroli, Gokul Shirgaon, and Kagal Five Star MIDC in Maharashtra alongside Udyambag, Kakati, Machhe, and Honaga KIADB estates in Karnataka.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "machine-layout-design",
+            "structural-mep-design",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "foundry-campus-ahmedabad",
+            "precision-machining-facility-solapur"
+        ]
+    },
+    {
+        "id": "how-to-set-up-precision-machining-cnc-unit-pune-chakan",
+        "slug": "how-to-set-up-precision-machining-cnc-unit-pune-chakan",
+        "title": "How to Set Up a Precision Machining or CNC Unit in Pune or Chakan: Factory Planning Guide",
+        "shortTitle": "Set Up a CNC Machining Unit in Pune or Chakan",
+        "seoTitle": "Set Up a CNC Machining Unit in Pune & Chakan | MIDC Guide",
+        "seoDescription": "Set up a CNC or VMC machining unit in Pune or Chakan: machine layout, column grids, slab loading, compressed air ring mains, CMM rooms, and MIDC comparison.",
+        "publishedDate": "2026-12-20",
+        "modifiedDate": "2026-12-20",
+        "readTime": "14 min read",
+        "category": "Facility Planning",
+        "image": "/images/blogs/how-to-set-up-precision-machining-cnc-unit-pune-chakan.webp",
+        "imageAlt": "Precision CNC and VMC machining factory setup in Pune Chakan MIDC by Vishwakalpa",
+        "primaryKeyword": "CNC machining unit setup Pune Chakan",
+        "secondaryKeywords": [
+            "precision engineering factory design Pune",
+            "VMC machine shop design",
+            "auto ancillary plant layout Pune",
+            "CNC factory planning Chakan MIDC"
+        ],
+        "summaryLead": "Pune—anchoring Chakan MIDC, Talegaon, Pimpri-Chinchwad (Bhosari MIDC), Ranjangaon, and Shirwal—is India's foremost hub for automotive Tier-1 ancillaries, hydraulic components, EV drivetrains, and aerospace precision machining. Yet high industrial land prices and fierce OEM audit standards mean every square foot of a new CNC factory must deliver maximum spindle utilization and zero material-handling waste.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "machine-layout-design",
+            "architecture-design",
+            "structural-mep-design",
+            "bim-3d-modeling",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "precision-machining-facility-solapur",
+            "foundry-campus-ahmedabad"
+        ]
     }
 ];
 
