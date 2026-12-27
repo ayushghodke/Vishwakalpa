@@ -1497,6 +1497,203 @@ export const blogIndex: BlogSummary[] = [
             "precision-machining-facility-solapur",
             "foundry-campus-ahmedabad"
         ]
+    },
+    {
+        "id": "how-to-set-up-pharma-factory-india-gmp",
+        "slug": "how-to-set-up-pharma-factory-india-gmp",
+        "title": "How to Set Up a Pharma Factory in India: GMP Layout, Zoning and Utility Guide",
+        "shortTitle": "Set Up a Pharma Factory in India (GMP)",
+        "seoTitle": "Set Up a Pharma Factory in India | GMP Layout & Zoning",
+        "seoDescription": "Set up a GMP pharma factory in India: white/grey/black zoning, Schedule M flow, HVAC pressure cascades, ETP, QC labs, and Pune MIDC vs Ahmedabad GIDC.",
+        "publishedDate": "2026-12-21",
+        "modifiedDate": "2026-12-21",
+        "readTime": "12 min read",
+        "category": "Pharmaceutical & Cleanrooms",
+        "image": "/images/blogs/how-to-set-up-pharma-factory-india-gmp.webp",
+        "imageAlt": "GMP pharmaceutical factory cleanroom layout and zoning in India by Vishwakalpa",
+        "primaryKeyword": "pharma factory design India GMP",
+        "secondaryKeywords": [
+            "pharmaceutical facility planning India",
+            "GMP factory layout",
+            "pharma plant design Maharashtra",
+            "WHO GMP factory design India"
+        ],
+        "summaryLead": "Revised Schedule M mandates under CDSCO and tightening WHO-GMP / export audit expectations have permanently raised the engineering bar for pharmaceutical manufacturing in India. Whether you are setting up a formulations plant (tablets, capsules, liquids, injectables), an API synthesis block, or a biologics facility across Pune, Ahmedabad, or Bengaluru, the physical layout determines inspection readiness for decades.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "structural-mep-design",
+            "bim-3d-modeling",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "vaccine-manufacturing-campus-addis-ababa",
+            "precision-machining-facility-solapur"
+        ]
+    },
+    {
+        "id": "how-to-plan-plastics-manufacturing-unit-india",
+        "slug": "how-to-plan-plastics-manufacturing-unit-india",
+        "title": "How to Plan a Plastics Manufacturing Unit: Layout, Material Flow and Utility Guide",
+        "shortTitle": "Plastics Manufacturing Unit Planning Guide",
+        "seoTitle": "Plastics Manufacturing Unit Layout & Utility Guide | India",
+        "seoDescription": "Plan a plastics or injection moulding unit in India: pellet-to-dispatch flow, machine spacing, granule conveying, chilled water, NBC fire load & rPET bays.",
+        "publishedDate": "2026-12-22",
+        "modifiedDate": "2026-12-22",
+        "readTime": "11 min read",
+        "category": "Facility Planning",
+        "image": "/images/blogs/how-to-plan-plastics-manufacturing-unit-india.webp",
+        "imageAlt": "Plastics manufacturing and injection moulding plant layout in India by Vishwakalpa",
+        "primaryKeyword": "plastics factory design India",
+        "secondaryKeywords": [
+            "plastic manufacturing plant layout",
+            "injection moulding factory design",
+            "plastics unit planning Maharashtra",
+            "rPET plant layout India"
+        ],
+        "summaryLead": "India's plastics manufacturing industry—spanning automotive injection moulding, rigid packaging, blow moulding, film extrusion, and post-consumer rPET recycling across Pune, Nashik, and Gujarat—runs on high energy intensity, tight cycle times, and large bulky volumes of combustible resin and finished goods.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "machine-layout-design",
+            "architecture-design",
+            "structural-mep-design",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "r-pet-recycling-campus-krishnagiri",
+            "precision-machining-facility-solapur"
+        ]
+    },
+    {
+        "id": "what-is-mep-coordination-factory-project",
+        "slug": "what-is-mep-coordination-factory-project",
+        "title": "What Is MEP Coordination in a Factory Project and Why Does It Matter?",
+        "shortTitle": "MEP Coordination in Factory Projects",
+        "seoTitle": "MEP Coordination in Factory Projects | Industrial Guide",
+        "seoDescription": "Why integrated MEP coordination matters in factory projects: avoiding clashes, rework costs, siloed trade errors, 3D BIM vs 2D overlays, and drawing checks.",
+        "publishedDate": "2026-12-23",
+        "modifiedDate": "2026-12-23",
+        "readTime": "10 min read",
+        "category": "MEP & Infrastructure",
+        "image": "/images/blogs/what-is-mep-coordination-factory-project.webp",
+        "imageAlt": "Integrated industrial MEP coordination across electrical busducts, HVAC ducts, compressed air, and fire sprinklers by Vishwakalpa",
+        "primaryKeyword": "MEP coordination factory India",
+        "secondaryKeywords": [
+            "mechanical electrical plumbing factory",
+            "industrial MEP consultant India",
+            "factory utility coordination",
+            "MEP drawings industrial building"
+        ],
+        "summaryLead": "In a commercial office, Mechanical, Electrical, and Plumbing (MEP) systems serve human comfort. In a manufacturing factory, MEP is the lifeblood of production—carrying multi-MVA High Tension power, compressed air, chilled water, steam, fume exhaust, process drainage, and NBC 2016 fire protection directly above and beneath multimillion-rupee machinery.",
+        "relatedServices": [
+            "structural-mep-design",
+            "bim-3d-modeling",
+            "architecture-design",
+            "industrial-master-planning",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "foundry-campus-ahmedabad",
+            "r-pet-recycling-campus-krishnagiri"
+        ]
+    },
+    {
+        "id": "what-is-lean-manufacturing-layout-design",
+        "slug": "what-is-lean-manufacturing-layout-design",
+        "title": "What Is Lean Manufacturing Layout Design and How Does It Reduce Factory Waste?",
+        "shortTitle": "Lean Manufacturing Layout Design Guide",
+        "seoTitle": "Lean Manufacturing Layout Design | Reduce Factory Waste",
+        "seoDescription": "How lean manufacturing layout design eliminates the 7 factory wastes (TIMWOOD): U-cells vs linear lines, distance=waste math, machining example, and 5S setup.",
+        "publishedDate": "2026-12-24",
+        "modifiedDate": "2026-12-24",
+        "readTime": "11 min read",
+        "category": "Plant Layout",
+        "image": "/images/blogs/what-is-lean-manufacturing-layout-design.webp",
+        "imageAlt": "Lean manufacturing U-cell factory layout and 5S material flow zoning by Vishwakalpa",
+        "primaryKeyword": "lean manufacturing factory layout India",
+        "secondaryKeywords": [
+            "lean factory design India",
+            "process flow industrial plant",
+            "waste reduction factory design",
+            "5S factory layout India"
+        ],
+        "summaryLead": "Many manufacturers attempt to implement lean manufacturing and 5S *after* moving into a finished factory—painting yellow floor lines and hanging shadow boards inside a building whose column grid, dock placement, and machine spacing permanently force extra forklift trips and bloated WIP buffers.",
+        "relatedServices": [
+            "machine-layout-design",
+            "industrial-master-planning",
+            "architecture-design",
+            "bim-3d-modeling"
+        ],
+        "relatedProjects": [
+            "precision-machining-facility-solapur",
+            "foundry-campus-ahmedabad"
+        ]
+    },
+    {
+        "id": "what-is-industrial-pmc-consultant-india",
+        "slug": "what-is-industrial-pmc-consultant-india",
+        "title": "What Is Industrial PMC (Project Management Consultant) and How to Choose One?",
+        "shortTitle": "What Is Industrial PMC & How to Choose One",
+        "seoTitle": "Industrial PMC Consultant India | Complete Selection Guide",
+        "seoDescription": "What an industrial PMC consultant does from design to handover, PMC vs contractor, core deliverables, 5 hiring questions & Vishwakalpa's PMC scope model.",
+        "publishedDate": "2026-12-25",
+        "modifiedDate": "2026-12-25",
+        "readTime": "11 min read",
+        "category": "Project Management & PMC",
+        "image": "/images/blogs/what-is-industrial-pmc-consultant-india.webp",
+        "imageAlt": "Industrial Project Management Consultant PMC supervising factory steel erection and quality checks by Vishwakalpa",
+        "primaryKeyword": "industrial PMC consultant India",
+        "secondaryKeywords": [
+            "project management consultant factory India",
+            "PMC construction industrial",
+            "industrial project manager India",
+            "factory construction management"
+        ],
+        "summaryLead": "Even the sharpest architectural layouts and 3D BIM models can unravel during construction if nobody independent is guarding quality, reinforcement spacing, concrete mixes, crane rail tolerances, schedule milestones, and contractor bills on site. That is exactly the role of an **Industrial Project Management Consultant (PMC)**.",
+        "relatedServices": [
+            "industrial-pmc",
+            "structural-mep-design",
+            "bim-3d-modeling",
+            "architecture-design",
+            "industrial-master-planning"
+        ],
+        "relatedProjects": [
+            "foundry-campus-ahmedabad",
+            "r-pet-recycling-campus-krishnagiri"
+        ]
+    },
+    {
+        "id": "warehouse-design-in-india-layout-racking-fire-safety",
+        "slug": "warehouse-design-in-india-layout-racking-fire-safety",
+        "title": "Warehouse Design in India: Layout, Racking, Fire Safety and Approvals Guide",
+        "shortTitle": "Warehouse Design in India: Complete Guide",
+        "seoTitle": "Warehouse Design in India | Racking, FM2 & Fire Safety",
+        "seoDescription": "Warehouse design guide for India: single vs multi-storey, racking column grids, FM2 flatness, ESFR sprinklers, dock count formula & Fire NOC in Maharashtra.",
+        "publishedDate": "2026-12-27",
+        "modifiedDate": "2026-12-27",
+        "readTime": "13 min read",
+        "category": "Warehouse & Logistics",
+        "image": "/images/blogs/warehouse-design-in-india-layout-racking-fire-safety.webp",
+        "imageAlt": "Grade-A industrial warehouse campus design with docks, racking, and fire safety in India by Vishwakalpa",
+        "primaryKeyword": "warehouse design India",
+        "secondaryKeywords": [
+            "industrial warehouse layout India",
+            "warehouse facility planning",
+            "cold storage warehouse design India",
+            "warehouse construction consultant India"
+        ],
+        "summaryLead": "India's post-GST supply chain shift and e-commerce expansion have turned warehouse design from a low-cost shed exercise into a precision engineering discipline. Across national logistics nodes—including [Bhiwandi and MMR](/blogs/industrial-architect-bhiwandi), [Nagpur MIHAN & Butibori](/blogs/industrial-architect-nagpur), and [Pune–Chakan](/blogs/industrial-architects-pune)—institutional 3PL tenants and manufacturing occupiers now evaluate cubic pallet density, dock turnaround speed, floor flatness, and fire-NOC compliance before signing a lease or funding CapEx.",
+        "relatedServices": [
+            "industrial-master-planning",
+            "architecture-design",
+            "structural-mep-design",
+            "bim-3d-modeling",
+            "industrial-pmc"
+        ],
+        "relatedProjects": [
+            "r-pet-recycling-campus-krishnagiri",
+            "precision-machining-facility-solapur"
+        ]
     }
 ];
 
