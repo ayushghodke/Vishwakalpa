@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { useParams, Link } from 'react-router';
+import { useParams, Link, useLocation } from 'react-router';
 import type { MetaDescriptor } from 'react-router';
 import {
     ArrowLeft,
@@ -291,9 +291,19 @@ const getBlogCta = (blog: NonNullable<ReturnType<typeof getBlog>>): BlogCtaConfi
 
 const BlogDetail = () => {
     const { slug } = useParams<{ slug: string }>();
+    const { hash } = useLocation();
     const blog = slug ? getBlog(slug) : undefined;
     const { onSubmit, isSubmitting, submitResult, resetResult } = useWeb3Form();
     const [activeSection, setActiveSection] = useState<string>('');
+
+    useEffect(() => {
+        if (!blog || !hash) return;
+        const id = hash.slice(1);
+        const raf = requestAnimationFrame(() => {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        });
+        return () => cancelAnimationFrame(raf);
+    }, [blog, hash]);
 
     // ScrollSpy for Table of Contents
     useEffect(() => {
@@ -685,6 +695,36 @@ const BlogDetail = () => {
                         </section>
                     )}
 
+                    {/* End-of-Post Checklist (if present) */}
+                    {blog.endChecklist && (
+                        <section id={blog.endChecklist.id} className="bd-section bd-end-checklist">
+                            <div className="bd-section-header">
+                                <ListChecks size={24} className="text-accent" aria-hidden="true" />
+                                <h2 className="bd-sec-heading">{blog.endChecklist.heading}</h2>
+                            </div>
+                            <ul className="bd-end-checklist-list">
+                                {blog.endChecklist.items.map((item) => (
+                                    <li key={item.label} className="bd-end-checklist-item">
+                                        <CheckCircle2 size={20} className="text-accent flex-shrink-0" aria-hidden="true" />
+                                        <div>
+                                            <strong>{item.label}:</strong> {item.detail}
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                            {(blog.endChecklist.ctaText || blog.endChecklist.contactButtonLabel) && (
+                                <div className="bd-end-checklist-cta">
+                                    {blog.endChecklist.ctaText && <p>{blog.endChecklist.ctaText}</p>}
+                                    {blog.endChecklist.contactButtonLabel && (
+                                        <a href="#blog-contact" className="btn btn-primary">
+                                            {blog.endChecklist.contactButtonLabel}
+                                        </a>
+                                    )}
+                                </div>
+                            )}
+                        </section>
+                    )}
+
                     {/* SEO Keyword Cloud Tag Matrix */}
                     <div className="bd-keywords-box">
                         <div className="bd-kw-header">
@@ -787,7 +827,7 @@ const BlogDetail = () => {
             </div>
 
             {/* Bottom Contact Section */}
-            <section className="bd-contact-section">
+            <section id="blog-contact" className="bd-contact-section">
                 <div className="container">
                     <div className="bd-contact-grid">
                         <div className="bd-contact-text">
