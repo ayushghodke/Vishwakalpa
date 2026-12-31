@@ -101,6 +101,47 @@ const ServiceDetail = () => {
                         </div>
                     ))}
 
+                    {service.processSteps && service.processSteps.length > 0 && (
+                        <div className="sd-process">
+                            <h2 className="sd-section-title">
+                                {service.processHeading ?? 'Steps We Follow'}
+                            </h2>
+                            <ol className="sd-process-list">
+                                {service.processSteps.map((step, index) => (
+                                    <li key={step.title} className="sd-process-card">
+                                        <span className="sd-process-num" aria-hidden="true">
+                                            {String(index + 1).padStart(2, '0')}
+                                        </span>
+                                        <div>
+                                            <h3>{step.title}</h3>
+                                            <p>{step.description}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    )}
+
+                    {service.sampleLayout && (
+                        <div className="sd-sample-layout">
+                            <h2 className="sd-section-title">Sample Layout</h2>
+                            <figure className="sd-sample-figure">
+                                <img
+                                    src={service.sampleLayout.src}
+                                    alt={service.sampleLayout.alt}
+                                    width={service.sampleLayout.width}
+                                    height={service.sampleLayout.height}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="sd-sample-img"
+                                />
+                                <figcaption className="sd-sample-caption">
+                                    {service.sampleLayout.caption}
+                                </figcaption>
+                            </figure>
+                        </div>
+                    )}
+
                     <div className="sd-scope">
                         <h2 className="sd-section-title">What This Includes</h2>
                         <div className="sd-scope-grid">
@@ -178,6 +219,18 @@ const ServiceDetail = () => {
                         ))}
                     </div>
 
+                    {service.inlineContactCta && (
+                        <div className="sd-inline-cta">
+                            <div>
+                                <h2>{service.inlineContactCta.heading}</h2>
+                                <p>{service.inlineContactCta.description}</p>
+                            </div>
+                            <a href="#service-contact" className="btn btn-primary">
+                                {service.inlineContactCta.buttonLabel}
+                            </a>
+                        </div>
+                    )}
+
                     {otherServices.length > 0 && (
                         <div className="sd-related sd-disciplines">
                             <h2 className="sd-section-title">Explore Other Engineering Disciplines</h2>
@@ -201,7 +254,7 @@ const ServiceDetail = () => {
                 </div>
             </section>
 
-            <section className="sd-contact-section">
+            <section id="service-contact" className="sd-contact-section">
                 <div className="container">
                     <div className="sd-contact-grid">
                         <div className="sd-contact-text">

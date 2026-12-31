@@ -39,6 +39,25 @@ export interface ServiceSection {
     body: string[];
 }
 
+export interface ServiceProcessStep {
+    title: string;
+    description: string;
+}
+
+export interface ServiceSampleLayout {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+}
+
+export interface ServiceInlineContactCta {
+    heading: string;
+    description: string;
+    buttonLabel: string;
+}
+
 export interface Service {
     slug: string;
     /** H1 and card title */
@@ -55,8 +74,12 @@ export interface Service {
     cardDescription: string;
     intro: string[];
     sections: ServiceSection[];
+    processHeading?: string;
+    processSteps?: ServiceProcessStep[];
+    sampleLayout?: ServiceSampleLayout;
     scope: string[];
     faqs: ServiceFaq[];
+    inlineContactCta?: ServiceInlineContactCta;
     /** Slug from projects.ts, if a case study backs this service */
     relatedProject: string | null;
     /** Ordering on the homepage grid */
@@ -231,7 +254,7 @@ export const services: Service[] = [
         cardDescription:
             'Machine placement, line balancing, clearances, floor loading specification and future handling provision.',
         intro: [
-            '"I have the machines, I need to know how to lay them out" is one of the more common ways this conversation starts — sometimes for a new plant, often for a shop floor that has grown by accretion until nobody can move a pallet without going the long way round.',
+            '"I have the machines, I need to know how to lay them out" is one of the more common ways this conversation starts — sometimes for a new plant, often for a shop floor that has grown by accretion until nobody can move a pallet without going the long way round. Working with a factory layout design consultant brings process flow, clearances, utilities, and floor loading into one coordinated plan before any equipment is anchored.',
             'Layout is where a large amount of avoidable operating cost is either designed out or locked in for a decade. A line laid out to minimise travel, double-handling and cross-traffic does not need re-laying out in two years, and the floor under it does not crack because it was specified for the loads it actually carries.',
         ],
         sections: [
@@ -257,6 +280,42 @@ export const services: Service[] = [
                 ],
             },
         ],
+        processHeading: 'Steps We Follow',
+        processSteps: [
+            {
+                title: 'Inputs',
+                description:
+                    'Collect your machine list, equipment footprints and foundation drawings, process sequence, utility requirements, material-handling method, and plot or shed dimensions — plus an as-built survey for an existing floor.',
+            },
+            {
+                title: 'Flow study',
+                description:
+                    'Map raw material intake, work in progress, operator movement, inspection points, scrap removal, and finished goods routes so travel stays short and cross-traffic is removed, with realistic aisle and maintenance clearances.',
+            },
+            {
+                title: 'Utilities',
+                description:
+                    'Coordinate power, compressed air, extraction, coolant, drainage, and lighting drops directly against machine positions, panel working clearances, and structural bays so services never block handling or maintenance access.',
+            },
+            {
+                title: 'Expansion allowance',
+                description:
+                    'Plan reserved space, spare utility capacity, and overhead handling provisions up front so future lines can be added without re-laying out anchored machines or breaking finished slabs.',
+            },
+            {
+                title: 'What we deliver',
+                description:
+                    'Coordinated machine layout drawings, material-flow and aisle plans, utility-drop coordination drawings, floor-loading and finish specifications tied to the equipment schedule, and a 3D BIM model for structural, MEP, and vendor review — along with drawings supporting your statutory applications.',
+            },
+        ],
+        sampleLayout: {
+            src: '/images/services/sample-machine-layout.webp',
+            alt: 'Illustrative sample factory machine layout showing raw material receiving, machining lines, tool room, quality inspection, utility corridor, forklift aisle, finished goods dispatch, and future expansion zone',
+            caption:
+                'Illustrative sample machine layout showing unidirectional material flow, segregated aisles, a dedicated utility corridor, and reserved expansion space. Generic example only, not a client drawing.',
+            width: 1344,
+            height: 756,
+        },
         scope: [
             'Machine placement and line layout against process sequence',
             'Material flow planning — raw material, WIP and finished goods separation',
@@ -280,7 +339,33 @@ export const services: Service[] = [
             },
             BIM_FAQ,
             COST_FAQ,
+            {
+                question: 'What inputs do you need to start a machine layout?',
+                answer:
+                    'We start with your equipment schedule and vendor footprint or foundation drawings, process sequence, material-handling method, utility requirements, and plot or shed dimensions. For a running plant, we begin with a measured survey so the layout matches the real building.',
+            },
+            {
+                question: 'Do you coordinate utilities and expansion space in the same layout?',
+                answer:
+                    'Yes. Power, compressed air, extraction, coolant, and drainage drops are aligned directly with machine positions while leaving reserved bays, corridor capacity, and future handling provisions open so later additions do not force rework.',
+            },
+            {
+                question: 'What do we receive at the end of a machine layout engagement?',
+                answer:
+                    'You receive coordinated machine layout drawings, material-flow and aisle plans, utility-drop coordination drawings, floor-loading and finish specifications based on your equipment schedule, and a 3D BIM model ready for structural, MEP, and vendor review.',
+            },
+            {
+                question: 'Does a factory layout design consultant handle statutory approvals?',
+                answer:
+                    'No — we do not manage MIDC liaison, factory licences, or pollution NOCs directly. We prepare layout drawings and technical documentation aligned with applicable clearances to support the applications you or your appointed liaison consultant submit.',
+            },
         ],
+        inlineContactCta: {
+            heading: 'Ready to review your machine layout?',
+            description:
+                'Share your machine list and shed or plot details to discuss flow, utilities, clearances, and expansion space.',
+            buttonLabel: 'Contact Us',
+        },
         relatedProject: 'precision-machining-facility-solapur',
         order: 3,
     },
